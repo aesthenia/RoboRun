@@ -26,3 +26,10 @@ I used Claude as my AI agent. I tested everything myself in Godot 4.7.
 - 25.11  Before, every sound went straight to Master and the volume was calculated in the code for each sound. Now there are buses: Music, Tracks and SFX. The sliders change the bus volume in dB.
 - 25.11  Godot doesn't have mixer snapshots, so for the pause there's a Tracks bus with a lowpass filter. When the game is paused, it goes 6 dB quieter and the filter drops to 800 Hz, so the music sounds muffled.
 - 25.11  The old bomb on level 2 could hit you without any sound, and the turret's warning was just a tiny click. Added a fuse hiss when you get close to the bomb and a charging sound when the turret aims.
+
+## Week 13 (juice)
+- 02.12  Godot doesn't have Shader Graph, so the hit flash is a VisualShader (it's also made from nodes). It's put on top of the enemy models as an overlay, and every enemy gets its own copy of the material, so only the one you hit flashes.
+- 02.12  The sparks used additive blending, and on our bright sky and white models they just disappeared. Switched them to normal blending with stronger colors.
+- 02.12  All the particle effects showed up in the middle of the map. The burst started before it got its position. Fixed the order: set the position first, then add it to the scene.
+- 02.12  The camera sits on a SpringArm that moves it every frame, so moving the camera itself didn't work for shake. Used h_offset and v_offset instead.
+- 02.12  Hit stop sets the time scale to 0 and comes back with a timer that ignores time scale. It also resets on scene change and doesn't run when the game is paused, so the game never stays frozen.
