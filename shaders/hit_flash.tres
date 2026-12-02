@@ -1,0 +1,42 @@
+[gd_resource type="VisualShader" format=3]
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_26nec"]
+parameter_name = "flash_amount"
+hint = 1
+default_value_enabled = true
+
+[sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_4opve"]
+parameter_name = "flash_color"
+default_value_enabled = true
+default_value = Color(1.6, 1.6, 1.6, 1)
+
+[sub_resource type="VisualShaderNodeFresnel" id="VisualShaderNodeFresnel_m8fvu"]
+default_input_values = [2, false, 3, 2.0]
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_bbtd1"]
+constant = 0.6
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_peaqt"]
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_3nyo3"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeClamp" id="VisualShaderNodeClamp_iv7e1"]
+
+[resource]
+flags/unshaded = true
+nodes/fragment/2/node = SubResource("VisualShaderNodeFloatParameter_26nec")
+nodes/fragment/2/position = Vector2(-760, 260)
+nodes/fragment/3/node = SubResource("VisualShaderNodeColorParameter_4opve")
+nodes/fragment/3/position = Vector2(-760, 20)
+nodes/fragment/4/node = SubResource("VisualShaderNodeFresnel_m8fvu")
+nodes/fragment/4/position = Vector2(-760, 480)
+nodes/fragment/5/node = SubResource("VisualShaderNodeFloatConstant_bbtd1")
+nodes/fragment/5/position = Vector2(-760, 680)
+nodes/fragment/6/node = SubResource("VisualShaderNodeFloatOp_peaqt")
+nodes/fragment/6/position = Vector2(-460, 520)
+nodes/fragment/7/node = SubResource("VisualShaderNodeFloatOp_3nyo3")
+nodes/fragment/7/position = Vector2(-220, 320)
+nodes/fragment/8/node = SubResource("VisualShaderNodeClamp_iv7e1")
+nodes/fragment/8/position = Vector2(-20, 320)
+nodes/fragment/connections = PackedInt32Array(4, 0, 6, 0, 5, 0, 6, 1, 2, 0, 7, 0, 6, 0, 7, 1, 7, 0, 8, 0, 3, 0, 0, 0, 8, 0, 0, 1)

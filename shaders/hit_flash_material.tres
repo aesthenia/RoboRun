@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/hit_flash.tres" id="1_p4lki"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_p4lki")
+shader_parameter/flash_color = null
+shader_parameter/flash_amount = null

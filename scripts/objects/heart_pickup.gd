@@ -11,4 +11,5 @@ func _on_body_entered(body: Node3D) -> void:
 		var health = body.get_node("Health")
 		if health.hp < health.max_hp:
 			health.heal(ITEMS.heart_heal)
+			Fx.burst("heal", global_position + Vector3.UP * 0.5)
 			queue_free()

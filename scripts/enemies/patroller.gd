@@ -105,6 +105,8 @@ func _fuse(delta: float) -> void:
 
 func _explode() -> void:
 	Audio.play_at("explosion", global_position)
+	Fx.burst("explosion", global_position + Vector3.UP * 0.5)
+	Fx.shake_near(global_position, Fx.CFG.shake_explosion, Fx.CFG.shake_explosion_time, Fx.CFG.shake_explosion_range)
 	if player_alive() and distance_to_player() <= cfg.blast_radius and absf(player.global_position.y - global_position.y) < 2.0:
 		player.hurt(cfg.blast_damage, global_position)
 

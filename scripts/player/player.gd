@@ -8,6 +8,9 @@ const HAZARDS: HazardStats = preload("res://data/hazards.tres")
 var on_floor := false
 var floor_velocity := Vector3.ZERO
 var dead := false
+var was_on_floor := true
+var air_speed := 0.0
+var flash_mat: ShaderMaterial
 
 @onready var model: Node3D = $Model
 @onready var anim_tree: AnimationTree = $AnimationTree
@@ -19,6 +22,7 @@ func _ready() -> void:
 	for a in ["Idle", "Running", "Dance"]:
 		ap.get_animation(a).loop_mode = Animation.LOOP_LINEAR
 	health.setup(stats)
+	flash_mat = Fx.make_flash_material(model)
 	body_entered.connect(_on_body_entered)
 	health.died.connect(die)
 
@@ -44,8 +48,20 @@ func _physics_process(delta: float) -> void:
 	anim_tree.set("parameters/conditions/airborne", not on_floor)
 	anim_tree.set("parameters/conditions/landed", on_floor)
 
+	_landing_dust()
+
 	if global_position.y < stats.fall_limit:
 		die()
+
+
+func _landing_dust() -> void:
+	if not on_floor:
+		air_speed = minf(air_speed, linear_velocity.y)
+	elif not was_on_floor and air_speed < -Fx.CFG.land_dust_speed:
+		Fx.burst("dust", global_position)
+	if on_floor:
+		air_speed = 0.0
+	was_on_floor = on_floor
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -53,6 +69,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		linear_velocity.y = stats.jump_speed
 		on_floor = false
 		Audio.play("jump")
+		Fx.burst("dust", global_position)
 
 
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
@@ -76,6 +93,10 @@ func hurt(dmg: int, from: Vector3) -> void:
 	if dead or health.invincible:
 		return
 	health.take_damage(dmg)
+	Fx.burst("hurt", global_position + Vector3.UP)
+	Fx.flash(flash_mat, Color(2.0, 0.35, 0.3))
+	Fx.shake(Fx.CFG.shake_hurt, Fx.CFG.shake_hurt_time)
+	Fx.hit_stop()
 	var away := global_position - from
 	away.y = 0
 	linear_velocity = away.normalized() * stats.knockback_speed + Vector3.UP * stats.knockback_up

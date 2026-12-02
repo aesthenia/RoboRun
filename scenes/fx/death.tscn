@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fx/burst.gd" id="1_burst"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_death"]
+transparency = 1
+blend_mode = 0
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="SphereMesh" id="Mesh_death"]
+material = SubResource("Mat_death")
+radius = 0.12
+height = 0.24
+radial_segments = 6
+rings = 3
+
+[sub_resource type="Curve" id="Curve_death"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -1.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Grad_death"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1.5, 0.7, 0.25, 1, 1, 0.3, 0.1, 0.9, 0.25, 0.2, 0.2, 0)
+
+[node name="Death" type="CPUParticles3D"]
+emitting = false
+amount = 30
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+local_coords = false
+mesh = SubResource("Mesh_death")
+emission_shape = 1
+emission_sphere_radius = 0.4
+direction = Vector3(0, 1, 0)
+spread = 180
+gravity = Vector3(0, -6, 0)
+initial_velocity_min = 3
+initial_velocity_max = 7
+damping_min = 2
+damping_max = 2
+scale_amount_min = 0.6
+scale_amount_max = 1
+scale_amount_curve = SubResource("Curve_death")
+color_ramp = SubResource("Grad_death")
+hue_variation_min = -0
+hue_variation_max = 0
+script = ExtResource("1_burst")

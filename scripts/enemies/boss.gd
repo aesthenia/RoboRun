@@ -88,6 +88,10 @@ func rain_attack() -> void:
 		r.global_position = s + Vector3.UP * cfg.rock_drop_height
 
 
+func fx_point() -> Vector3:
+	return global_position + Vector3.UP * 2.5
+
+
 func take_hit(dmg: int) -> void:
 	if not active:
 		return
@@ -106,6 +110,10 @@ func on_death() -> void:
 	active = false
 	alert.visible = false
 	Audio.play("explosion")
+	Fx.burst("death", fx_point())
+	Fx.burst("explosion", fx_point())
+	Fx.shake(Fx.CFG.shake_boss, Fx.CFG.shake_boss_time)
+	Fx.hit_stop()
 	collision_layer = 0
 	var tw := create_tween()
 	tw.tween_property(model, "scale", Vector3.ZERO, 1.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)

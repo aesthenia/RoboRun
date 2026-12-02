@@ -11,6 +11,8 @@ var boss: Node
 @onready var player: RigidBody3D = $Player
 @onready var camera_rig: Node3D = $CameraRig
 @onready var hud = $HUD
+@onready var environment: Environment = $WorldEnvironment.environment
+@onready var vignette: CanvasLayer = $Vignette
 
 
 func _ready() -> void:
@@ -34,6 +36,14 @@ func _ready() -> void:
 		var trigger: Area3D = layout.get_node("ArenaTrigger")
 		trigger.body_entered.connect(_on_arena_entered)
 	Audio.play_music("level")
+	Fx.enabled_changed.connect(_apply_juice)
+	_apply_juice(Fx.enabled)
+
+
+func _apply_juice(on: bool) -> void:
+	environment.glow_enabled = on
+	environment.adjustment_enabled = on
+	vignette.visible = on
 
 
 func _process(delta: float) -> void:

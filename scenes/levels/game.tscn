@@ -1,6 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/levels/level_loader.gd" id="1_loader"]
+[ext_resource type="Shader" path="res://shaders/vignette.gdshader" id="20_vignette"]
+[ext_resource type="Script" path="res://scripts/player/camera_shake.gd" id="21_shake"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_qxy0u"]
 [ext_resource type="Script" path="res://scripts/player/camera_rig.gd" id="3_excbq"]
 [ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="8_iwr0g"]
@@ -25,9 +27,23 @@ fog_enabled = true
 fog_light_color = Color(0.72, 0.84, 0.95, 1)
 fog_density = 0.006
 fog_sky_affect = 0.0
+glow_enabled = true
+glow_intensity = 0.6
+glow_strength = 1.0
+glow_bloom = 0.0
+glow_hdr_threshold = 1.0
+adjustment_enabled = true
+adjustment_contrast = 1.1
+adjustment_saturation = 1.1
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_mkypq"]
 radius = 0.3
+
+[sub_resource type="ShaderMaterial" id="Mat_vignette"]
+shader = ExtResource("20_vignette")
+shader_parameter/intensity = 0.35
+shader_parameter/radius = 0.55
+shader_parameter/smoothness = 0.45
 
 [node name="Game" type="Node3D"]
 script = ExtResource("1_loader")
@@ -58,9 +74,20 @@ spring_length = 7.0
 margin = 0.2
 
 [node name="Camera3D" type="Camera3D" parent="CameraRig/Pitch"]
+script = ExtResource("21_shake")
 current = true
 fov = 70.0
 
 [node name="TouchControls" parent="." instance=ExtResource("8_iwr0g")]
 
 [node name="HUD" parent="." instance=ExtResource("9_bahl2")]
+
+[node name="Vignette" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Shade" type="ColorRect" parent="Vignette"]
+material = SubResource("Mat_vignette")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2

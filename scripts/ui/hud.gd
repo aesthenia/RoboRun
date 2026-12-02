@@ -21,6 +21,22 @@ func _ready() -> void:
 	%BtnResume.pressed.connect(resume)
 	%BtnRestart.pressed.connect(func(): _click(); GameManager.restart_level())
 	%BtnMenu.pressed.connect(func(): _click(); GameManager.to_menu())
+	%BtnJuice.pressed.connect(func(): _click(); Fx.set_enabled(not Fx.enabled))
+	%BtnFps.pressed.connect(func(): _click(); Fx.set_show_fps(not Fx.show_fps))
+	Fx.enabled_changed.connect(func(_on): _update_toggles())
+	Fx.fps_toggled.connect(func(_on): _update_toggles())
+	_update_toggles()
+
+
+func _update_toggles() -> void:
+	%BtnJuice.text = "Эффекты: %s" % ("ВКЛ" if Fx.enabled else "ВЫКЛ")
+	%BtnFps.text = "FPS: %s" % ("ВКЛ" if Fx.show_fps else "ВЫКЛ")
+	%FpsLabel.visible = Fx.show_fps
+
+
+func _process(_delta: float) -> void:
+	if Fx.show_fps:
+		%FpsLabel.text = "%d FPS" % Engine.get_frames_per_second()
 
 
 func setup(player: Node, title: String) -> void:

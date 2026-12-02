@@ -114,12 +114,19 @@ func _complete(score: int) -> void:
 	SaveManager.level_completed(level_index + 1, score, level_count())
 
 
+func _confetti() -> void:
+	var p := get_tree().get_first_node_in_group("player") as Node3D
+	if p:
+		Fx.burst("confetti", p.global_position + Vector3.UP)
+
+
 func level_finished() -> void:
 	if busy:
 		return
 	busy = true
 	var score := coins * ITEMS.coin_score + time_bonus()
 	_complete(score)
+	_confetti()
 	Audio.play("portal")
 	message.emit("Уровень пройден! Очки: %d" % score)
 	await get_tree().create_timer(1.2).timeout
@@ -131,6 +138,7 @@ func boss_defeated() -> void:
 		return
 	busy = true
 	_complete(ITEMS.boss_score + time_bonus())
+	_confetti()
 	Audio.play("win")
 	message.emit("Каменный король повержен!")
 	await get_tree().create_timer(2.5).timeout
